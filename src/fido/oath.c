@@ -97,6 +97,9 @@ int oath_select(app_t *a, uint8_t force) {
             res_APDU[res_APDU_size++] = TAG_ALGO;
             res_APDU[res_APDU_size++] = 1;
             res_APDU[res_APDU_size++] = ALG_HMAC_SHA1;
+            validated = false;
+        } else {
+            validated = true;
         }
         if (is_nk) {
             res_APDU[res_APDU_size++] = TAG_SERIAL_NUMBER;
